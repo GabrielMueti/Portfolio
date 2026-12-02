@@ -6,8 +6,11 @@ const query = `*[_type == "project"] | order(_createdAt asc) {
   title,
   description,
   "tags": coalesce(tags, []),
-  "image": image.asset->url,
-  liveLink
+  "image": image.asset->url + "?w=1000&auto=format",
+  liveLink,
+  category,
+  metricValue,
+  metricLabel
 }`;
 
 function useProjects() {

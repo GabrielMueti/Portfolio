@@ -1,53 +1,46 @@
-import SocialLinks from "./SocialLinks";
+function getInitials(name) {
+  return name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((word) => word[0].toUpperCase())
+    .join("");
+}
 
-function Footer({ name, heading, subtitle, email, phone, location, socials, studioUrl }) {
+function Footer({ name, text, studioUrl, logoUrl, onAdminClick }) {
   return (
-    <footer id="contact" className="scroll-mt-16 bg-slate-900 px-6 py-16">
-      <div className="mx-auto max-w-6xl text-center">
-        <h2 className="text-3xl font-bold text-white">{heading}</h2>
-        {subtitle && <p className="mt-3 text-slate-400">{subtitle}</p>}
+    <footer className="px-4 pb-28 pt-6">
+      <div className="mx-auto max-w-5xl">
+        <div className="flex flex-col items-center justify-between gap-4 text-xs text-slate-500 sm:flex-row">
+          <div className="flex items-center gap-3">
+            {logoUrl ? (
+              <img src={logoUrl} alt="" className="h-8 w-8 rounded-lg object-cover" />
+            ) : (
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-sky-400/30 bg-sky-400/10 text-[10px] font-bold text-sky-300">
+                {getInitials(name)}
+              </span>
+            )}
+            <span className="font-semibold text-slate-300">{name}</span>
+          </div>
 
-        <div className="mt-6 flex flex-col items-center gap-2 text-lg">
-          {email && (
-            <a
-              href={`mailto:${email}`}
-              className="font-semibold text-indigo-400 hover:text-indigo-300"
-            >
-              {email}
-            </a>
-          )}
-          {phone && (
-            <a
-              href={`tel:${phone.replace(/\s+/g, "")}`}
-              className="text-slate-300 hover:text-white"
-            >
-              {phone}
-            </a>
-          )}
-          {location && <p className="text-slate-400">{location}</p>}
+          <p className="text-center">{text}</p>
+
+          <p>© {new Date().getFullYear()}</p>
         </div>
 
-        <SocialLinks
-          socials={socials}
-          className="mt-8 justify-center [&_a]:text-slate-300 [&_a:hover]:text-white"
-        />
-
-        <p className="mt-12 text-sm text-slate-500">
-          © {new Date().getFullYear()} {name}. All rights reserved.
-          {studioUrl && (
-            <>
-              {" · "}
-              <a
-                href={studioUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-slate-300"
-              >
-                Admin
-              </a>
-            </>
-          )}
-        </p>
+        {studioUrl && (
+          <div className="mt-6 flex justify-center">
+            <a
+              href={studioUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={onAdminClick}
+              className="glass rounded-xl px-5 py-2.5 text-xs font-semibold text-slate-300 transition hover:border-sky-400/50 hover:text-sky-300"
+            >
+               Admin
+            </a>
+          </div>
+        )}
       </div>
     </footer>
   );

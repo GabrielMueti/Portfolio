@@ -1,40 +1,19 @@
-import { defineType, defineField } from 'sanity'
-
-export default defineType({
-  name: 'project',
-  title: 'Project',
-  type: 'document',
-  fields: [
     defineField({
-      name: 'title',
-      title: 'Title',
+      name: 'category',
+      title: 'Category',
+      description:
+        'Example: Data Science. Projects with the same category get a filter button on the site.',
       type: 'string',
-      validation: (rule) => rule.required(),
     }),
     defineField({
-      name: 'description',
-      title: 'Description',
-      type: 'text',
-      rows: 3,
-      validation: (rule) => rule.required(),
+      name: 'metricValue',
+      title: 'Highlight number (optional)',
+      description: 'Example: 91%',
+      type: 'string',
     }),
     defineField({
-      name: 'tags',
-      title: 'Tags (technologies used)',
-      type: 'array',
-      of: [{ type: 'string' }],
-      options: { layout: 'tags' },
-    }),
-    defineField({
-      name: 'image',
-      title: 'Project image',
-      type: 'image',
-      options: { hotspot: true },
-    }),
-    defineField({
-      name: 'liveLink',
-      title: 'Live link',
-      type: 'url',
-    }),
-  ],
-})
+      name: 'metricLabel',
+      title: 'Highlight label (optional)',
+      description: 'Example: model accuracy',
+      type: 'string',
+    })
