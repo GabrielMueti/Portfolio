@@ -55,11 +55,7 @@ function Logo({ name, logoUrl, studioUrl, editMode, onExitEditMode }) {
           <p className="text-sm font-semibold text-white">
             {logoUrl ? "Change your logo picture" : "Add a logo picture"}
           </p>
-          <p className="mt-1 text-xs leading-relaxed text-slate-400">
-            {logoUrl
-              ? "Your picture is showing here. You can replace or remove it in Site Settings."
-              : "No picture yet, so your initials are showing. Add a square picture to show here instead."}
-          </p>
+         
 
           {settingsUrl && (
             <a
@@ -68,14 +64,10 @@ function Logo({ name, logoUrl, studioUrl, editMode, onExitEditMode }) {
               rel="noopener noreferrer"
               className="mt-3 block rounded-lg bg-gradient-to-r from-sky-300 to-sky-500 px-4 py-2 text-center text-xs font-semibold text-slate-900"
             >
-              {logoUrl ? "Change picture" : "Add picture"} →
+              {logoUrl ? "Change picture" : "Edit picture"} →
             </a>
           )}
 
-          <p className="mt-3 text-[11px] leading-relaxed text-slate-500">
-            Log in, open the <b>Main</b> tab, upload under "Logo picture", then
-            click <b>Publish</b> and refresh this page.
-          </p>
 
           <div className="mt-3 flex justify-between text-[11px]">
             <button onClick={() => setOpen(false)} className="text-slate-400 hover:text-white">

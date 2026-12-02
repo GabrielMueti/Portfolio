@@ -46,7 +46,7 @@ function App() {
         name={settings.name}
         hasAbout={hasAbout}
         availabilityText={settings.availabilityText}
-        logoUrl={settings.logoUrl}
+        logoUrl={settings.logoUrl || settings.profileImage}
         studioUrl={settings.studioUrl}
         editMode={editMode}
         onExitEditMode={exitEditMode}
@@ -71,7 +71,6 @@ function App() {
           eyebrow={settings.aboutEyebrow}
           heading={settings.aboutHeading}
           text={settings.aboutText}
-          image={settings.profileImage}
           skillsHeading={settings.skillsHeading}
           skills={settings.skills}
         />
