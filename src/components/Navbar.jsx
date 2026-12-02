@@ -53,7 +53,7 @@ function Logo({ name, logoUrl, studioUrl, editMode, onExitEditMode }) {
       {editMode && open && (
         <div className="absolute left-0 top-full z-50 mt-4 w-72 rounded-xl border border-white/10 bg-slate-900 p-4 shadow-2xl">
           <p className="text-sm font-semibold text-white">
-            {logoUrl ? "Change your logo picture" : "Add a logo picture"}
+            {logoUrl ? "Change your profile picture" : "Add a profile picture"}
           </p>
          
 
